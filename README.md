@@ -2,6 +2,8 @@
 
 A responsive website for **AP Dental Care**, built with Next.js, React, TypeScript, and Tailwind CSS.
 
+**Live Site:** https://ap-dental-clinic.vercel.app
+
 ## Features
 
 - **Editorial Clinic Overview**: Clean typographic hierarchy pairing `Newsreader` and `Plus Jakarta Sans` via `next/font/google`.
