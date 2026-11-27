@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AP Dental Care
+
+A responsive website for **AP Dental Care**, built with Next.js, React, TypeScript, and Tailwind CSS.
+
+## Features
+
+- **Editorial Clinic Overview**: Clean typographic hierarchy pairing `Newsreader` and `Plus Jakarta Sans` via `next/font/google`.
+- **Treatments Index**: Filterable clinical treatments (`Preventive`, `Restorative`, `Cosmetic & Orthodontics`) with an in-depth details modal and direct appointment pre-selection.
+- **About & Patient Care**: Clinic philosophy, core values, and step-by-step appointment expectations.
+- **Appointment Request Form**: Interactive booking enquiry form with treatment selection, time-of-day preferences, and optional WhatsApp/telephone integration.
+- **Hours & Arrival Guide**: Operating hours schedule and accessibility details, with centralized clinic configuration.
+
+## Tech Stack
+
+- **Framework**: Next.js 16.4 (App Router, Turbopack)
+- **UI**: React 19, TypeScript, Tailwind CSS v4
+- **Icons**: `lucide-react`
 
 ## Getting Started
 
-First, run the development server:
+Install dependencies and start the development server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `npm run dev` — Start the local development server
+- `npm run build` — Create a production build
+- `npm run start` — Start the production server
+- `npm run lint` — Run ESLint
 
-## Learn More
+## Configuration
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Clinic name, tagline, operating hours, treatments, and optional contact details (address, phone, WhatsApp, email, Google Maps link) are centralized in [`src/config/clinicData.ts`](src/config/clinicData.ts). Contact links in the UI automatically render once populated.

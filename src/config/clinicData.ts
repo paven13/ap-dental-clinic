@@ -82,23 +82,23 @@ export const clinicData: ClinicConfig = {
     "Experience unhurried dentistry in a tranquil, light-filled environment. From preventive wellness to smile transformations, our focus is your lifelong oral health.",
 
   demoNotice: {
-    enabled: true,
-    badgeText: "Website Concept Demo",
-    message: "This is a customized presentation demo designed for AP Dental Care.",
-    callout: "All addresses, telephone numbers, and staff names are editable placeholders ready to be tailored to your clinic.",
+    enabled: false,
+    badgeText: "",
+    message: "",
+    callout: "",
   },
 
   contact: {
-    addressLine1: "[124 Healthcare Boulevard, Suite 300]",
-    addressLine2: "[Wellness Pavilion, Central District]",
-    cityStateZip: "[City, State / Postal Code - Editable Placeholder]",
-    googleMapsSearchUrl: "https://maps.google.com/?q=Dental+Clinic+Central+District",
-    googleMapsEmbedQuery: "Dental+Clinic",
-    phoneDisplay: "+1 (555) 234-5678",
-    phoneRaw: "+15552345678",
-    whatsappDisplay: "+1 (555) 234-5678",
-    whatsappRaw: "15552345678",
-    email: "reception@apdentalcare.example.com",
+    addressLine1: "",
+    addressLine2: "",
+    cityStateZip: "",
+    googleMapsSearchUrl: "",
+    googleMapsEmbedQuery: "",
+    phoneDisplay: "",
+    phoneRaw: "",
+    whatsappDisplay: "",
+    whatsappRaw: "",
+    email: "",
     emergencyNote: "Urgent dental discomfort? Call us directly for same-day triage guidance.",
   },
 
@@ -266,7 +266,6 @@ export const clinicData: ClinicConfig = {
         desc: "Modern local anaesthetics and calming techniques ensure maximum comfort at every visit.",
       },
     ],
-    clinicianPlaceholderNote:
-      "[Clinician Bio Placeholder: Lead Dentist Dr. Placeholder (BDS, MDS - Restorative Dentistry). Update with verified qualifications and clinic registrations before official presentation.]",
+    clinicianPlaceholderNote: "",
   },
 };

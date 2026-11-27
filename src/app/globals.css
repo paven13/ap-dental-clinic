@@ -1,33 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..700;1,400..600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
 
 @theme {
-  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  
-  --color-ivory-50: #FDFAF6;
-  --color-ivory-100: #FBF9F5;
-  --color-ivory-200: #F3EEE4;
-  --color-ivory-300: #E9E1D2;
-  
-  --color-forest-950: #081B13;
-  --color-forest-900: #0E291E;
-  --color-forest-800: #143A2C;
-  --color-forest-700: #1D4F3D;
-  
-  --color-sage-50: #F2F5F3;
-  --color-sage-100: #E6EDE8;
-  --color-sage-200: #CCD9CF;
-  --color-sage-500: #627E6E;
-  --color-sage-700: #445B4E;
-  
-  --color-charcoal-900: #1A221F;
-  --color-charcoal-700: #38433F;
-  --color-charcoal-500: #5F6C67;
-  
-  --color-gold-500: #BD9865;
-  --color-gold-400: #CDAD7F;
-  --color-gold-100: #F5EFE6;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  --color-paper: #FAF8F4;
+  --color-linen: #F2EFE9;
+  --color-ink: #16211D;
+  --color-ink-muted: #4A5752;
+  --color-rule: #DDD8CE;
+  --color-forest: #183D2E;
+  --color-forest-dark: #112A20;
+  --color-brass: #9C7A4C;
 }
 
 :root {
@@ -39,37 +23,16 @@ html {
 }
 
 body {
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #FBF9F5;
-  color: #1A221F;
+  background-color: #FAF8F4;
+  color: #16211D;
   -webkit-font-smoothing: antialiased;
 }
 
-.font-serif {
-  font-family: "Playfair Display", Georgia, Cambria, serif;
-}
-
-/* Subtle glassmorphism and card elevation */
-.card-elevation {
-  background: #FFFFFF;
-  border: 1px solid rgba(22, 58, 44, 0.08);
-  box-shadow: 0 4px 20px -2px rgba(14, 41, 30, 0.04), 0 2px 6px -1px rgba(14, 41, 30, 0.02);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.card-elevation:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 32px -4px rgba(14, 41, 30, 0.08), 0 4px 12px -2px rgba(14, 41, 30, 0.04);
-  border-color: rgba(22, 58, 44, 0.16);
-}
-
-.card-forest {
-  background: linear-gradient(145deg, #0E291E 0%, #081B13 100%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Accessible focus ring */
-button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-  outline: 2px solid #143A2C;
-  outline-offset: 3px;
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #183D2E;
+  outline-offset: 2px;
 }

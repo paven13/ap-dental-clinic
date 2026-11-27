@@ -2,19 +2,7 @@
 
 import React, { useState } from "react";
 import { clinicData, Treatment } from "@/config/clinicData";
-import {
-  Shield,
-  Sparkles,
-  Activity,
-  Smile,
-  Layers,
-  Clock,
-  CheckCircle,
-  ArrowRight,
-  Info,
-  Calendar,
-  X,
-} from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 
 interface TreatmentsProps {
   onSelectTreatment: (treatmentTitle: string) => void;
@@ -22,12 +10,13 @@ interface TreatmentsProps {
 
 export function Treatments({ onSelectTreatment }: TreatmentsProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
-  const [activeModalTreatment, setActiveModalTreatment] = useState<Treatment | null>(null);
+  const [activeModalTreatment, setActiveModalTreatment] =
+    useState<Treatment | null>(null);
 
   const categories = [
     { id: "all", label: "All Treatments" },
-    { id: "preventive", label: "Preventive Care" },
-    { id: "restorative", label: "Restorative Care" },
+    { id: "preventive", label: "Preventive" },
+    { id: "restorative", label: "Restorative" },
     { id: "cosmetic", label: "Cosmetic & Orthodontics" },
   ];
 
@@ -42,223 +31,224 @@ export function Treatments({ onSelectTreatment }: TreatmentsProps) {
     return true;
   });
 
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case "shield":
-        return <Shield className="w-5 h-5 text-[#0E291E]" />;
-      case "sparkles":
-        return <Sparkles className="w-5 h-5 text-[#BD9865]" />;
-      case "activity":
-        return <Activity className="w-5 h-5 text-rose-800" />;
-      case "smile":
-        return <Smile className="w-5 h-5 text-emerald-800" />;
-      case "layers":
-        return <Layers className="w-5 h-5 text-[#0E291E]" />;
-      default:
-        return <Sparkles className="w-5 h-5 text-[#BD9865]" />;
-    }
-  };
-
   return (
-    <section id="treatments" className="py-20 lg:py-28 bg-[#F3EEE4]/50 border-y border-[#E9E1D2]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4 mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#E6EDE8] border border-[#CCD9CF] text-[#143A2C] text-xs font-semibold uppercase tracking-wider">
-            Clinical Treatments
+    <section
+      id="treatments"
+      className="py-20 lg:py-28 bg-[#FAF8F4] border-b border-[#DDD8CE]"
+    >
+      <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Section Header: Left-aligned editorial + underline filter tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 pb-10 border-b border-[#DDD8CE]">
+          <div className="max-w-xl space-y-3">
+            <p className="text-[11px] uppercase tracking-[0.2em] text-[#9C7A4C] font-semibold">
+              Clinical Treatments
+            </p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#16211D] font-normal leading-tight tracking-tight">
+              Comprehensive dentistry with an emphasis on comfort.
+            </h2>
           </div>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#0E291E] font-medium tracking-tight">
-            Comprehensive dentistry with an emphasis on comfort.
-          </h2>
-          <p className="text-[#38433F] text-base sm:text-lg leading-relaxed">
-            From routine dental wellness to complex restorations, our treatments
-            are delivered using gentle techniques and modern clinical protocols.
-          </p>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {categories.map((cat) => (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
-                  selectedCategory === cat.id
-                    ? "bg-[#0E291E] text-[#FBF9F5] shadow-sm"
-                    : "bg-white text-[#38433F] hover:bg-[#E6EDE8] border border-[#CCD9CF]/80"
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
+          <div
+            className="flex flex-wrap items-center gap-6 text-sm"
+            role="tablist"
+            aria-label="Filter treatments by category"
+          >
+            {categories.map((cat) => {
+              const active = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setSelectedCategory(cat.id)}
+                  className={`pb-1.5 border-b-2 transition-colors cursor-pointer ${
+                    active
+                      ? "border-[#183D2E] text-[#16211D] font-semibold"
+                      : "border-transparent text-[#4A5752] hover:text-[#16211D]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Treatment Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {filteredTreatments.map((treatment) => (
-            <div
+        {/* 2-Column Ruled Index Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 border-l border-[#DDD8CE]">
+          {filteredTreatments.map((treatment, idx) => (
+            <article
               key={treatment.id}
-              className="card-elevation bg-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between group transition-all"
+              className="p-7 sm:p-9 border-r border-b border-[#DDD8CE] flex flex-col justify-between gap-6 bg-[#FAF8F4] hover:bg-[#F5F2EC] transition-colors"
             >
               <div className="space-y-4">
-                {/* Header info */}
-                <div className="flex items-center justify-between gap-3">
-                  <div className="w-11 h-11 rounded-xl bg-[#E6EDE8] flex items-center justify-center group-hover:scale-105 transition-transform">
-                    {getIcon(treatment.icon)}
-                  </div>
-                  <span className="text-[11px] font-semibold tracking-wide text-[#627E6E] bg-[#F2F5F3] px-2.5 py-1 rounded-full border border-[#CCD9CF]/50">
-                    {treatment.category}
+                <div className="flex items-center justify-between gap-4 text-[11px] uppercase tracking-[0.15em] text-[#4A5752]">
+                  <span>{treatment.category}</span>
+                  <span className="font-mono text-[#9C7A4C]">
+                    0{idx + 1}
                   </span>
                 </div>
 
-                {/* Title & Tagline */}
                 <div>
-                  <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#0E291E] group-hover:text-[#1D4F3D] transition-colors">
+                  <h3 className="font-serif text-2xl font-normal text-[#16211D]">
                     {treatment.title}
                   </h3>
-                  <p className="text-xs text-[#BD9865] font-medium mt-1">
+                  <p className="text-sm text-[#183D2E] font-medium mt-1">
                     {treatment.tagline}
                   </p>
                 </div>
 
-                {/* Description */}
-                <p className="text-sm text-[#5F6C67] leading-relaxed">
+                <p className="text-sm text-[#4A5752] leading-relaxed">
                   {treatment.description}
                 </p>
 
-                {/* Key Points */}
-                <div className="space-y-2 pt-2 border-t border-[#F3EEE4]">
-                  {treatment.details.map((detail, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-[#38433F]">
-                      <CheckCircle className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
+                <ul className="space-y-1.5 pt-2 text-xs text-[#16211D]">
+                  {treatment.details.map((detail, i) => (
+                    <li key={i} className="flex items-baseline gap-2.5">
+                      <span className="text-[#9C7A4C]" aria-hidden="true">
+                        —
+                      </span>
                       <span>{detail}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
-              {/* Bottom metadata and action */}
-              <div className="pt-6 mt-6 border-t border-[#F3EEE4] space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#5F6C67]">
-                  <div className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#BD9865]" />
-                    <span>{treatment.duration}</span>
-                  </div>
+              <div className="pt-5 border-t border-[#DDD8CE] flex items-center justify-between gap-4">
+                <span className="text-xs text-[#4A5752]">
+                  {treatment.duration}
+                </span>
+
+                <div className="flex items-center gap-5 text-xs font-medium">
                   <button
                     onClick={() => setActiveModalTreatment(treatment)}
-                    className="text-xs font-medium text-[#143A2C] hover:text-[#0E291E] underline underline-offset-2 flex items-center gap-1 cursor-pointer"
+                    className="text-[#4A5752] hover:text-[#16211D] underline underline-offset-4 cursor-pointer"
                   >
-                    <Info className="w-3 h-3" />
-                    <span>Details</span>
+                    Details
+                  </button>
+                  <button
+                    onClick={() => onSelectTreatment(treatment.title)}
+                    className="text-[#183D2E] hover:text-[#112A20] inline-flex items-center gap-1.5 cursor-pointer group"
+                  >
+                    <span>Book</span>
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                   </button>
                 </div>
-
-                <button
-                  onClick={() => onSelectTreatment(treatment.title)}
-                  className="w-full py-2.5 px-4 rounded-xl bg-[#E6EDE8] hover:bg-[#0E291E] text-[#143A2C] hover:text-[#FBF9F5] text-xs font-semibold transition-all flex items-center justify-center gap-2 group/btn cursor-pointer"
-                >
-                  <Calendar className="w-3.5 h-3.5 text-[#BD9865]" />
-                  <span>Book for {treatment.title}</span>
-                  <ArrowRight className="w-3.5 h-3.5 group-hover/btn:translate-x-1 transition-transform" />
-                </button>
               </div>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* Bottom consultation note */}
-        <div className="mt-12 p-6 rounded-2xl bg-white border border-[#CCD9CF] flex flex-col sm:flex-row items-center justify-between gap-4 max-w-4xl mx-auto shadow-sm">
-          <div className="space-y-1 text-center sm:text-left">
-            <h4 className="font-serif text-lg font-bold text-[#0E291E]">
-              Unsure which treatment is right for your smile?
-            </h4>
-            <p className="text-xs sm:text-sm text-[#5F6C67]">
-              Schedule a comprehensive initial dental examination. We assess your oral health with digital imaging and explain every option openly.
+        {/* Initial Examination Strip */}
+        <div className="mt-12 p-7 sm:p-9 bg-[#F2EFE9] border border-[#DDD8CE] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div className="space-y-1 max-w-xl">
+            <h3 className="font-serif text-xl sm:text-2xl text-[#16211D]">
+              Unsure which treatment is right for you?
+            </h3>
+            <p className="text-sm text-[#4A5752]">
+              Schedule an initial dental examination. We assess your oral health
+              with digital imaging and walk through every option openly.
             </p>
           </div>
           <button
             onClick={() => onSelectTreatment("Comprehensive General Dentistry")}
-            className="shrink-0 px-5 py-2.5 rounded-full bg-[#0E291E] hover:bg-[#143A2C] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+            className="shrink-0 px-6 py-3 bg-[#183D2E] hover:bg-[#112A20] text-[#FAF8F4] text-sm font-medium transition-colors cursor-pointer"
           >
             Book Initial Examination
           </button>
         </div>
       </div>
 
-      {/* Treatment In-Depth Details Modal */}
+      {/* Treatment Details Modal */}
       {activeModalTreatment && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl border border-stone-200 space-y-6">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#16211D]/55 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="treatment-modal-title"
+        >
+          <div className="bg-[#FAF8F4] max-w-xl w-full p-7 sm:p-9 relative border border-[#DDD8CE] shadow-xl space-y-6">
             <button
               onClick={() => setActiveModalTreatment(null)}
-              className="absolute top-5 right-5 p-2 rounded-full hover:bg-stone-100 text-stone-500 hover:text-stone-800 transition-colors cursor-pointer"
+              className="absolute top-6 right-6 p-1.5 text-[#4A5752] hover:text-[#16211D] transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="space-y-2">
-              <span className="text-xs uppercase tracking-wider font-semibold text-[#627E6E] bg-[#F2F5F3] px-3 py-1 rounded-full border border-[#CCD9CF]/50">
+            <div className="space-y-1.5 pr-8">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[#9C7A4C] font-semibold">
                 {activeModalTreatment.category}
-              </span>
-              <h3 className="font-serif text-2xl font-bold text-[#0E291E]">
+              </p>
+              <h3
+                id="treatment-modal-title"
+                className="font-serif text-2xl sm:text-3xl text-[#16211D]"
+              >
                 {activeModalTreatment.title}
               </h3>
-              <p className="text-sm font-medium text-[#BD9865]">
+              <p className="text-sm text-[#183D2E] font-medium">
                 {activeModalTreatment.tagline}
               </p>
             </div>
 
-            <p className="text-sm text-[#38433F] leading-relaxed">
+            <p className="text-sm text-[#4A5752] leading-relaxed">
               {activeModalTreatment.description}
             </p>
 
-            <div className="p-4 rounded-2xl bg-[#FBF9F5] border border-[#E9E1D2] space-y-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-[#0E291E]">
-                What this treatment involves:
+            <div className="py-4 border-y border-[#DDD8CE] space-y-2.5">
+              <h4 className="text-xs font-semibold uppercase tracking-wider text-[#16211D]">
+                What this treatment involves
               </h4>
               <ul className="space-y-2">
                 {activeModalTreatment.details.map((item, idx) => (
-                  <li key={idx} className="flex items-start gap-2 text-xs text-[#38433F]">
-                    <CheckCircle className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
+                  <li
+                    key={idx}
+                    className="flex items-baseline gap-2.5 text-sm text-[#16211D]"
+                  >
+                    <span className="text-[#9C7A4C]" aria-hidden="true">
+                      —
+                    </span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-xs">
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="text-[#5F6C67] block">Estimated Duration</span>
-                <span className="font-semibold text-[#0E291E] mt-0.5 block">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+              <div>
+                <span className="text-[#4A5752] uppercase tracking-wider block">
+                  Estimated Duration
+                </span>
+                <span className="font-medium text-[#16211D] mt-1 block text-sm">
                   {activeModalTreatment.duration}
                 </span>
               </div>
-              <div className="p-3 rounded-xl bg-stone-50 border border-stone-200">
-                <span className="text-[#5F6C67] block">Suitability</span>
-                <span className="font-semibold text-[#0E291E] mt-0.5 block">
+              <div>
+                <span className="text-[#4A5752] uppercase tracking-wider block">
+                  Suitability
+                </span>
+                <span className="font-medium text-[#16211D] mt-1 block text-sm">
                   {activeModalTreatment.suitability}
                 </span>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 pt-2">
+            <div className="flex items-center justify-end gap-4 pt-2">
+              <button
+                onClick={() => setActiveModalTreatment(null)}
+                className="px-5 py-2.5 border border-[#DDD8CE] text-sm text-[#4A5752] hover:text-[#16211D] cursor-pointer"
+              >
+                Close
+              </button>
               <button
                 onClick={() => {
                   const title = activeModalTreatment.title;
                   setActiveModalTreatment(null);
                   onSelectTreatment(title);
                 }}
-                className="flex-1 py-3 px-4 rounded-xl bg-[#0E291E] hover:bg-[#143A2C] text-white text-sm font-semibold transition-colors flex items-center justify-center gap-2 cursor-pointer shadow"
+                className="px-6 py-2.5 bg-[#183D2E] hover:bg-[#112A20] text-[#FAF8F4] text-sm font-medium cursor-pointer"
               >
-                <Calendar className="w-4 h-4 text-[#BD9865]" />
-                <span>Book This Treatment</span>
-              </button>
-              <button
-                onClick={() => setActiveModalTreatment(null)}
-                className="py-3 px-4 rounded-xl border border-stone-300 text-stone-700 hover:bg-stone-50 text-sm font-medium transition-colors cursor-pointer"
-              >
-                Close
+                Request Appointment
               </button>
             </div>
           </div>
